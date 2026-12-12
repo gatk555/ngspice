@@ -113,16 +113,16 @@ jobs:
           md ..\flex-bison
           cd ..\flex-bison
           curl.exe -L -O "https://github.com/lexxmark/winflexbison/releases/download/v2.5.25/win_flex_bison-2.5.25.zip"
-          unzip win_flex_bison-2.5.25
+          tar xf win_flex_bison-2.5.25.zip
       - name: Soundfiles
         shell: cmd
         run: |
           cd ..
           curl.exe -L -O "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2-win64.zip"
-          unzip libsndfile-1.2.2-win64.zip
+          tar xf libsndfile-1.2.2-win64.zip
           rename libsndfile-1.2.2-win64 libsndfile
           curl.exe -L -O "https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2-win64.zip"
-          unzip libsamplerate-0.2.2-win64.zip
+          tar xf libsamplerate-0.2.2-win64.zip
           rename libsamplerate-0.2.2-win64 libsamplerate
       - uses: actions/checkout@v6
         with:
@@ -176,7 +176,7 @@ jobs:
         shell: cmd
         run: |
           curl.exe -L -O "https://github.com/dwarning/VA-Models/releases/download/v2.2/VA-Models-osdilibs.zip"
-          unzip VA-Models-osdilibs.zip
+          tar xf VA-Models-osdilibs.zip
           copy osdilibs\*.osdi C:\Spice64\lib\ngspice
       - name: Save
         uses: actions/upload-artifact@v6
@@ -229,7 +229,7 @@ jobs:
         shell: cmd
         run: |
           curl.exe -L -O "https://github.com/dwarning/VA-Models/releases/download/v2.2/VA-Models-osdilibs.zip"
-          unzip VA-Models-osdilibs.zip
+          tar xf VA-Models-osdilibs.zip
           copy osdilibs\*.osdi C:\Spice64\lib\ngspice
       - name: Save
         uses: actions/upload-artifact@v6
