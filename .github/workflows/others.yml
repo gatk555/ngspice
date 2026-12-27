@@ -106,7 +106,6 @@ jobs:
 
   build-win-X64:
     runs-on: windows-latest
-    needs: build-macos-arm64
     steps:
       - name: Flex and Bison
         run: |
@@ -167,10 +166,7 @@ jobs:
           move bin\gui.exe bin\ngspice.exe
           echo Create README.ngspice
           echo This binary build of ngspice was built at https://github.com/gatk555/ngspice. > README.ngspice
-          echo "The source code came from the pre-master-48 branch with head revision:" >> README.ngspice
-          echo( >> README.ngspice
-          echo ${{ needs.build-macos-arm64.outputs.HEAD_DESC }} >> README.ngspice
-          echo( >> README.ngspice
+          echo "The source code came from the pre-master-48 branch." >> README.ngspice
           echo Install to C:\Spice64\. >> README.ngspice
       - name: Add OSDI files
         shell: cmd
@@ -186,7 +182,6 @@ jobs:
 
   build-win_msys:
     runs-on: windows-latest
-    needs: build-macos-arm64
     defaults:
       run:
         shell: msys2 {0}
@@ -212,10 +207,7 @@ jobs:
           ./compile_min.sh
           echo Create README.ngspice
           echo This binary build of ngspice was built at https://github.com/gatk555/ngspice. > /c/Spice64/README.ngspice
-          echo 'The source code came from the pre-master-48 branch with head revision:' >> /c/Spice64/README.ngspice
-          echo >> /c/Spice64/README.ngspice
-          echo ${{ needs.build-macos-arm64.outputs.HEAD_DESC }} >> /c/Spice64/README.ngspice
-          echo >> /c/Spice64/README.ngspice
+          echo 'The source code came from the pre-master-48 branch.' >> /c/Spice64/README.ngspice
           echo Install to C:\\Spice64\\. >> /c/Spice64/README.ngspice
       - name: Add DLLs
         run: |
